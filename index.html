@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>はるちゅーぶ</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+
+    header {
+      background: white;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    h1 {
+      color: red;
+      font-size: 25px;
+      margin: 0;
+    }
+
+    input {
+      padding: 12px;
+      width: 60%;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+    }
+
+    main {
+      padding: 25px;
+    }
+
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .video {
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .thumbnail {
+      background: #ddd;
+      height: 150px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>▶ はるちゅーぶ</h1>
+    <input id="search" type="text" placeholder="動画を検索">
+  </header>
+
+  <main>
+    <h2>おすすめ動画</h2>
+    <div class="videos" id="videos">
+      <div class="video">
+        <div class="thumbnail">動画サムネイル</div>
+        <h3>はるちゅーぶへようこそ！</h3>
+        <p>はるちゅーぶ公式</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const search = document.getElementById("search");
+    const videos = document.getElementById("videos");
+
+    search.addEventListener("input", function() {
+      const keyword = search.value.toLowerCase();
+
+      videos.querySelectorAll(".video").forEach(video => {
+        video.style.display =
+          video.textContent.toLowerCase().includes(keyword)
+          ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
